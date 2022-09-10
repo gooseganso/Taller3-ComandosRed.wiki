@@ -16,9 +16,11 @@ Respuesta: Quiere decir que fue imposible conectar con el host y que por ende to
 ![image](https://user-images.githubusercontent.com/101367533/189465758-18251b6d-ed9e-4af3-b0ac-c39a746a2be9.png)
 
 
-Respuesta: Son los parametros de respuesta de la solicitud ICMP eco:
-1. tamaño del mensaje enviado: 32 bytes.
+Respuesta: Son los parámetros de respuesta de la solicitud ICMP eco:
+1. Tamaño del mensaje enviado: 32 bytes.
+
 2. tiempo de respuesta que tomo el paquete en salir del destino, llegar al origen y volver al destino en milisegundos.
+
 3. Es el tiempo de vida del paquete o Time To Live, que nos dice cuantos segundos deben pasar antes de que el paquete se vuelva inválido y se borre del router
 
 # D: Un administrador de red digita el comando de red mostrado en la Figura 4. ¿Qué direcciones IP y físicas se muestran en la figura? ¿Qué significa direccionamiento dinámico?
@@ -26,7 +28,7 @@ Respuesta: Son los parametros de respuesta de la solicitud ICMP eco:
 ![image](https://user-images.githubusercontent.com/101367533/189465902-32eb52f5-4c55-486e-9d93-231b55a0c8b3.png)
 
 Respuesta: 
-* Direcciones IP: 192.168.1.213 (192.168.1.1 a 192.168.1.229) son las asignadas a los dispositivos conectados a la red, los últimos 3 dígitos cambian ya que determinan el dispositivo. Las direcciones físicas : Interfaz 0x2 (00-0c-f1-86-5e-b9 00-80-ad-04-4e-29) esta dirección nunca cambiara, siempre será la misma ya que son asociadas a las tarjetas de red.
+* Direcciones IP: 192.168.1.213 (192.168.1.1 a 192.168.1.229) son las asignadas a los dispositivos conectados a la red, los últimos 3 dígitos cambian, ya que determinan el dispositivo. Las direcciones físicas: Interfaz 0x2 (00-0c-f1-86-5e-b9 00-80-ad-04-4e-29) esta dirección nunca cambiará, siempre será la misma, ya que son asociadas a las tarjetas de red.
 * Direccionamiento Dinámico: Se nos ofrece una IP que puede cambiar con el tiempo a razón de dar mejor uso a las escasas IP y que haya un acceso más eficiente a la red.
 
 # E: Un administrador de red digita el comando de red mostrado en la Figura 5. Explique los términos Destino de red, Máscara de red, Puerta de acceso, Interfaz, Métrica
@@ -44,10 +46,10 @@ Respuesta:
 
 ![image](https://user-images.githubusercontent.com/101367533/189466087-09feaf80-3770-4dc4-add5-899569875e89.png)
 
-Respuesta: La informacion que se muestra mostrada por netstat sirve para monitoriar las conexiones dentro de la red pudiendo detectar problemas o trafico sospechoso. El comando netstat -p TCP hace lo mismo pero con la diferencia que solo va a mostrar especificamente las conexiones de protocolo TCP.
+Respuesta: La información que se muestra mostrada por netstat sirve para monitorizar las conexiones dentro de la red pudiendo detectar problemas o trafico sospechoso. El comando netstat -p TCP hace lo mismo, pero con la diferencia que solo va a mostrar específicamente las conexiones de protocolo TCP.
 
 # G: Un administrador de red digita el comando de red mostrado en la Figura 7. ¿Qué significa Traza? ¿Qué indica el número de saltos? ¿Qué significa el <1 ms en cada salto? ¿Para qué se realiza una traza? ¿En qué momento es útil utilizar el comando Tracert?
 
 ![image](https://user-images.githubusercontent.com/101367533/189466182-68be5de6-28d7-4f23-b736-3fe5a47a599c.png)
 
-Respuesta: Traza es protocolo que sirve para enviar y recivir de vuelta mensajes de estado con cierta información util para diagnosticar una red. A su vez, el numero de saltos indica cuantos nuevo host o nodos intermedios se devieron visitar para llegar al nodo final. El <1ms significa la latencia de la solicitud en cada host. Una traza se realiza para conocer la ruta desde nuestro Gateway hasta un host especifico. Una traza es util cuando no podemos acceder a un recurso en la nube en especifico pero conocemos de antemano que nuestro internet no está fallando ni el recurso está caido, así podemos identificar donde se pierde la traza. 
+Respuesta: Traza es protocolo que sirve para enviar y recibir de vuelta mensajes de estado con cierta información útil para diagnosticar una red. A su vez, el número de saltos índica cuantos nuevos host o nodos intermedios se debieron visitar para llegar al nodo final. El <1ms Significa la latencia de la solicitud en cada host. Una traza se realiza para conocer la ruta desde nuestro Gateway hasta un host específico. Una traza es útil cuando no podemos acceder a un recurso en la nube en específico, pero conocemos de antemano que nuestro internet no está fallando ni el recurso está caído, así podemos identificar donde se pierde la traza.
