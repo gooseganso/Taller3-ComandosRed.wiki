@@ -62,13 +62,69 @@ Al hacer un tracert a un host bien conocido como google con el comando simple de
 Que camino tomó desde salir de nuestro Gateway (IP 192.168.0.1) hasta llegar al host de www.google.com, con cada salto intermedio (nuevo nodo) con su IP y tiempo de respuesta promedio. 
 
 
-# Netstat
+# Netstat:
 
 Windows define este comando de la siguiente manera. "Muestra las conexiones TCP activas, los puertos en los que escucha el equipo, las estadísticas de Ethernet, la tabla de enrutamiento IP, las estadísticas IPv4 (para los protocolos IP, ICMP, TCP y UDP) y las estadísticas de IPv6 (para los protocolos IPv6, ICMPv6, TCP sobre IPv6 y UDP sobre IPv6). Este comando, que se usa sin parámetros, muestra las conexiones TCP activas." [4]. En simples palabras, este comando nos muestra las conexiones activas con otros dispositivos y/o servicios con el nuestro, nos dice a través de que puerto se están conectando estos a nuestro dispositivo, además de la dirección física o lógica de estos servicios o dispositivos. Este comando es útil para descubrir conexiones no autorizadas o maliciosas. Al usarlo sin ningún parametro se ve así: 
+
 ![image](https://user-images.githubusercontent.com/101367533/189464777-9474a219-5a43-452d-8b49-033a20564036.png)
 
+Como se evidencia nuevamente, el comando tiene una gran cantidad de parámetros que podemos usar para personalizar la solicitud ICMP, todos los argumentos juntos se verían así: `netstat [-a] [-b] [-e] [-n] [-o] [-p <Protocol>] [-r] [-s] [<interval>]`
+
+Un comando muy interesante es `netstat -s -p tcp`: Muestra las conexiones del protocolo especificado, en este caso TCP. Organizadas de tal manera que cada uno tenga su espacio.
+
+![image](https://user-images.githubusercontent.com/101367533/189464857-5c458ac3-c088-40bb-9413-cc2e0a97dd1f.png)
+
+Y otro sería `netstat -e -s`: Nos muestra estadísticas del ethernet, entre estos los bytes y paquetes enviados y recibidos, además de todos los protocolos activos. 
+
+![image](https://user-images.githubusercontent.com/101367533/189464901-a416ea1d-6e7a-422b-933f-3e6dc24799cb.png)
 
 
+# PathPing: 
+Nos permite conocer información sobre la latencia (ping) de la red. Windows la define como: "Proporciona información sobre la latencia de red y la pérdida de red en saltos intermedios entre un origen y un destino. Este comando envía varios mensajes de solicitud de eco a cada enrutador entre un origen y un destino durante un período de tiempo y, a continuación, calcula los resultados en función de los paquetes devueltos de cada enrutador. Dado que este comando muestra el grado de pérdida de paquetes en cualquier enrutador o vínculo determinado, puede determinar qué enrutadores o subredes podrían tener problemas de red. Este comando, que se usa sin parámetros, muestra ayuda." [5], Al usarlo de manera simple con el DNS publico de Google de la siguiente manera pathping 8.8.8.8`, es resultado es el siguiente: 
 
+![image](https://user-images.githubusercontent.com/101367533/189465064-a5b78e39-d43c-40b7-a3d1-60835815b8f4.png)
+
+Nos muestra la ruta que siguió la solicitud, con sus ip, paquetes enviados y recibidos, porcentaje de perdida de paquetes y el tiempo de respuesta promedio de la solicitud en cada salto.
+
+
+# Telnet: 
+Nos permite acceder de manera remota a dispositivos, esto a tráves del protocolo TCP/IP. Windows lo define como: "Se comunica con un equipo que ejecuta el servicio de servidor telnet. Al ejecutar este comando sin parámetros, puede escribir el contexto telnet, como se indica en el símbolo del sistema telnet (Microsoft telnet>). Desde el símbolo del sistema telnet, puede usar comandos telnet para administrar el equipo que ejecuta el cliente telnet." [6]. Este solo se aplica a las versiones "Server" de Windows.
+
+# Net:
+El comando de NET es utilizado configurar y administrar cualquier tipo de red. Al usarla solo nos mostrará unos sub apartados que podremos elegir con cada subcomando especializado.
+
+![image](https://user-images.githubusercontent.com/101367533/189465209-963b6203-8850-4dab-9959-ba5a6305f67b.png)
+
+
+# Route:
+
+El comando Routte permite realizar entradas manuales en las tablas de enrutamiento de la red. El comando de ruta distingue entre rutas a hosts y rutas a redes al interpretar la dirección de red de la variable Destino, que se puede especificar por nombre simbólico o dirección numérica. [7]
+
+
+![image](https://user-images.githubusercontent.com/101367533/189465290-47cc345f-2f53-4422-9c05-b111581af6b7.png)
+
+# Arp:
+
+Como sabemos de antemano, es un protocolo usado de resolución de direcciones muy usado en comunicaciones, con este comando podemos ver y modificar las entradas del mismo en del dispositivo, Windows lo define como: "Muestra y modifica las entradas en la caché del Protocolo de resolución de direcciones (ARP). La caché ARP contiene una o varias tablas que se usan para almacenar direcciones IP y sus direcciones físicas Ethernet o Token Ring resueltas. Hay una tabla independiente para cada adaptador de red Ethernet o Token Ring instalado en el equipo. Usado sin parámetros, arp muestra información de ayuda." [8].
+
+![image](https://user-images.githubusercontent.com/101367533/189465368-ce296a90-7206-43be-aeb0-436a6a90a1e8.png)
+
+# Nbtstat:
+Es una herramienta de diagnóstico de NetBios sobre TCP/IP, está diseñada para ayudar en la resolución de problemas de nombres de NetBios. Windows la define como: "Muestra las estadísticas del protocolo NetBIOS sobre TCP/IP (NetBT), las tablas de nombres NetBIOS para el equipo local y los equipos remotos, y la memoria caché de nombres NetBIOS. Este comando también permite actualizar la caché de nombres NetBIOS y los nombres registrados con Windows Internet Name Service (WINS). Este comando, que se usa sin parámetros, muestra información de ayuda.
+
+Este comando solo está disponible si el protocolo de Internet (TCP/IP) está instalado como un componente en las propiedades de un adaptador de red en Conexiones de red." [9].
+
+![image](https://user-images.githubusercontent.com/101367533/189465424-94b36430-fea8-4c63-9693-fb5b9c555ca8.png)
+
+# Netsh:
+Es una utilidad de scripting para modificar la configuración de un dispositivo remoto o local en caliente, Windows la define como: "La utilidad de scripting de línea de comandos de Shell de red que le permite, ya sea local o remotamente, mostrar o modificar la configuración de red de un equipo que se está ejecutando actualmente. Puede iniciar esta utilidad en el símbolo del sistema o en Windows PowerShell." [10]
+
+![image](https://user-images.githubusercontent.com/101367533/189465474-88e0e65f-6fd1-476b-86c7-0ce3e12ef2a7.png)
+
+# Getmac:
+
+Es un comando usado para obtener las direcciones físicas (MAC) de nuestras tarjetas de red. Windows la define como "Devuelve la dirección de control de acceso multimedia (MAC) y la lista de protocolos de red asociados a cada dirección para todas las tarjetas de red de cada equipo, ya sea localmente o a través de una red. Este comando es especialmente útil cuando desea escribir la dirección MAC en un analizador de red o cuando necesita saber qué protocolos están actualmente en uso en cada adaptador de red de un equipo." [11].
+
+![image](https://user-images.githubusercontent.com/101367533/189465520-66733e69-de3a-4eb3-abe8-1f7fb9a011b6.png)
 
 
